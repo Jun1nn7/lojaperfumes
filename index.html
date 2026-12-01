@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ESSENCE — descubra fragrâncias para todos os estilos.">
+  <title>ESSENCE | Perfumaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 299 — LOJA DEMONSTRATIVA</div>
+
+  <header class="site-header">
+    <a class="logo" href="#inicio">ESSENCE<span>.</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#catalogo">Perfumes</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="favorites-toggle" aria-label="Mostrar favoritos">♡ <span class="desktop-label">Favoritos</span></button>
+      <button class="cart-button" id="cart-open" aria-label="Abrir carrinho">Sacola <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <p class="eyebrow">SUA MARCA, SUA ESSÊNCIA</p>
+        <h1>Encontre a fragrância que <em>conta sua história.</em></h1>
+        <p class="hero-copy">Explore uma seleção de perfumes marcantes, elegantes e cheios de personalidade.</p>
+        <a class="primary-button" href="#catalogo">Descobrir fragrâncias <span>→</span></a>
+      </div>
+      <div class="hero-note"><span>01 / 10</span><span>Uma seleção especial</span></div>
+    </section>
+
+    <section class="benefits" aria-label="Benefícios">
+      <div><span>✦</span><p><strong>Seleção especial</strong><small>Fragrâncias em destaque</small></p></div>
+      <div><span>◇</span><p><strong>Compra demonstrativa</strong><small>Experiência de loja virtual</small></p></div>
+      <div><span>♡</span><p><strong>Encontre seu estilo</strong><small>Perfumes para cada momento</small></p></div>
+    </section>
+
+    <section class="catalog section" id="catalogo">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ESCOLHA O SEU AROMA</p>
+          <h2>Perfumes em destaque</h2>
+          <p class="muted">De clássicos nacionais a fragrâncias importadas.</p>
+        </div>
+        <span class="result-count" id="result-count">10 produtos</span>
+      </div>
+
+      <div class="catalog-tools">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Buscar perfume ou marca..." autocomplete="off">
+        </label>
+        <select id="sort-select" aria-label="Ordenar produtos">
+          <option value="featured">Em destaque</option>
+          <option value="low">Menor preço</option>
+          <option value="high">Maior preço</option>
+          <option value="az">Nome: A–Z</option>
+        </select>
+      </div>
+
+      <div class="filter-row" id="filter-row">
+        <button class="filter-chip active" data-category="todos">Todos</button>
+        <button class="filter-chip" data-category="masculino">Masculinos</button>
+        <button class="filter-chip" data-category="feminino">Femininos</button>
+        <button class="filter-chip" data-category="arabico">Árabes</button>
+        <button class="filter-chip" data-category="importado">Importados</button>
+      </div>
+
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="editorial" id="sobre">
+      <div>
+        <p class="eyebrow">ESSENCE — PERFUMARIA</p>
+        <h2>Mais que um perfume.<br><em>Uma assinatura.</em></h2>
+      </div>
+      <p>A ESSENCE é um projeto demonstrativo de loja virtual criado para apresentar uma experiência de compra simples e elegante. Os produtos, preços e recursos de compra são ilustrativos.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo footer-logo" href="#inicio">ESSENCE<span>.</span></a>
+    <p>Perfumes, personalidade e sofisticação.</p>
+    <small>© 2026 ESSENCE. Projeto demonstrativo — não realiza vendas reais.</small>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="drawer-header">
+      <div><p class="eyebrow">SUA SELEÇÃO</p><h2>Sacola <span id="drawer-count">(0)</span></h2></div>
+      <button class="close-button" id="cart-close" aria-label="Fechar carrinho">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">R$ 0,00</strong></div>
+      <p class="shipping-note">Frete e entrega não são calculados nesta demonstração.</p>
+      <button class="primary-button checkout-button" id="checkout-button">Finalizar compra <span>→</span></button>
+      <button class="text-button" id="continue-shopping">Continuar comprando</button>
+    </div>
+  </aside>
+
+  <dialog class="product-dialog" id="product-dialog">
+    <button class="close-button dialog-close" id="dialog-close" aria-label="Fechar">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
