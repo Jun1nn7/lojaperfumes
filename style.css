@@ -148,103 +148,503 @@ a { color: inherit; text-decoration: none; }
   .dialog-product-info { padding: 20px; }
 }
 
-/* DETALHES COMPLETOS DO PERFUME */
-.product-dialog {
-  background: #191919;
-  color: #f5f5f5;
-  border: 1px solid #ffd500;
-  border-radius: 8px;
-  max-height: min(90vh, 850px);
-  overflow-y: auto;
+/* =========================================
+   ESSENCE — PADRONIZAÇÃO DE CORES E LEITURA
+   Preto, amarelo e textos de alto contraste
+========================================= */
+
+:root {
+  --ink: #111111;
+  --muted: #c2c2c2;
+  --paper: #181818;
+  --white: #222222;
+  --gold: #ffd500;
+  --line: #414141;
+
+  --text-main: #f5f5f5;
+  --text-secondary: #d0d0d0;
 }
-.product-dialog::backdrop { background: #000c; }
-.dialog-product {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: stretch;
+
+/* FUNDO E TEXTOS GERAIS */
+* {
+  box-sizing: border-box;
 }
-.dialog-product > img {
-  width: 100%;
-  height: 100%;
-  min-height: 440px;
-  max-height: 650px;
-  object-fit: contain;
-  padding: 24px;
-  background: #242424;
+
+html {
+  background: var(--paper);
+  color-scheme: dark;
 }
-.dialog-product-info {
-  padding: 48px 30px 28px;
-  align-self: start;
+
+body {
+  background: #111111;
+  color: var(--text-main);
 }
-.dialog-product-info .brand {
-  color: #ffd500;
-  font-size: 12px;
+
+p, span, small, label, li {
+  color: inherit;
+}
+
+/* BARRA SUPERIOR */
+.announcement {
+  background: #ffd500;
+  color: #111111;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
 }
-.dialog-product-info h2 {
-  color: #fff;
-  font-size: clamp(25px, 4vw, 34px);
-  margin: 8px 0 10px;
+
+/* CABEÇALHO */
+.site-header {
+  background: #151515;
+  border-bottom: 1px solid #414141;
 }
-.dialog-product-info > p {
-  color: #dedede;
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 18px;
+
+.logo {
+  color: #ffffff;
 }
-.perfume-specs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  margin: 18px 0;
-  border-top: 1px solid #454545;
-  border-left: 1px solid #454545;
-}
-.perfume-spec {
-  min-width: 0;
-  padding: 11px 12px;
-  border-right: 1px solid #454545;
-  border-bottom: 1px solid #454545;
-}
-.perfume-spec span {
-  display: block;
-  color: #bdbdbd;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .7px;
-  margin-bottom: 5px;
-}
-.perfume-spec strong {
-  display: block;
-  color: #fff;
-  font-size: 13px;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-.dialog-product-info .price {
-  display: block;
+
+.logo span {
   color: #ffd500;
-  font-size: 22px;
+}
+
+.main-nav {
+  color: #eeeeee;
+}
+
+.main-nav a {
+  color: #eeeeee;
+}
+
+.main-nav a:hover,
+.text-button:hover {
+  color: #ffd500;
+}
+
+.icon-button {
+  color: #ffffff;
+}
+
+.cart-button {
+  background: #ffd500;
+  color: #111111;
+  font-weight: 700;
+}
+
+.cart-button span {
+  color: #111111;
+}
+
+/* DESTAQUE PRINCIPAL */
+.hero {
+  color: #ffffff;
+}
+
+.hero .eyebrow {
+  color: #ffd500;
+}
+
+.hero h1 {
+  color: #ffffff;
+}
+
+.hero h1 em,
+.editorial h2 em {
+  color: #ffd500;
+}
+
+.hero-copy {
+  color: #eeeeee;
+}
+
+.hero-note {
+  color: #eeeeee;
+}
+
+/* BOTÕES PRINCIPAIS */
+.primary-button {
+  background: #ffd500;
+  color: #111111;
   font-weight: 800;
-  margin: 18px 0;
 }
-.details-disclaimer {
-  color: #aaa;
-  font-size: 10px;
-  line-height: 1.5;
-  margin: 12px 0 16px;
+
+.primary-button:hover {
+  background: #ffffff;
+  color: #111111;
 }
-.dialog-product-info .primary-button { width: 100%; }
-@media (max-width: 600px) {
-  .dialog-product { grid-template-columns: 1fr; }
-  .dialog-product > img {
-    min-height: 190px;
-    max-height: 240px;
-    height: 220px;
+
+/* BENEFÍCIOS */
+.benefits {
+  background: #191919;
+  border-color: #414141;
+}
+
+.benefits > div {
+  border-color: #414141;
+}
+
+.benefits > div > span {
+  color: #ffd500;
+}
+
+.benefits p {
+  color: #ffffff;
+}
+
+.benefits small {
+  color: #cccccc;
+}
+
+/* SEÇÕES */
+.section {
+  background: #111111;
+}
+
+.section-heading h2,
+.editorial h2 {
+  color: #ffffff;
+}
+
+.eyebrow {
+  color: #ffd500;
+}
+
+.muted,
+.result-count {
+  color: #cccccc;
+}
+
+/* PESQUISA E ORDENAÇÃO */
+.search-wrap {
+  background: #222222;
+  border: 1px solid #555555;
+}
+
+.search-wrap span {
+  color: #ffd500;
+}
+
+.search-wrap input {
+  background: transparent;
+  color: #ffffff;
+}
+
+.search-wrap input::placeholder {
+  color: #bdbdbd;
+}
+
+.search-wrap input:focus {
+  outline: none;
+}
+
+.catalog-tools select {
+  background: #222222;
+  color: #ffffff;
+  border: 1px solid #555555;
+}
+
+.catalog-tools select option {
+  background: #222222;
+  color: #ffffff;
+}
+
+/* FILTROS */
+.filter-chip {
+  background: #222222;
+  border: 1px solid #666666;
+  color: #eeeeee;
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+  background: #ffd500;
+  border-color: #ffd500;
+  color: #111111;
+  font-weight: 700;
+}
+
+/* CARDS DOS PERFUMES */
+.product-card {
+  background: #202020;
+  border: 1px solid #383838;
+}
+
+.product-card:hover {
+  box-shadow: 0 14px 30px #00000080;
+  border-color: #ffd500;
+}
+
+.product-photo {
+  background: #292929;
+}
+
+.product-tag {
+  background: #ffd500;
+  color: #111111;
+  font-weight: 800;
+}
+
+.favorite-button {
+  background: #111111;
+  color: #ffffff;
+}
+
+.favorite-button:hover {
+  color: #ffd500;
+}
+
+.favorite-button.is-favorite {
+  color: #ff6b81;
+}
+
+.product-info h3 {
+  color: #ffffff;
+}
+
+.brand {
+  color: #ffd500;
+}
+
+.product-description {
+  color: #cccccc;
+}
+
+.price {
+  color: #ffd500;
+}
+
+/* BOTÃO VER DETALHES */
+.details-button {
+  background: #ffd500;
+  border: 1px solid #ffd500;
+  color: #111111;
+  border-radius: 4px;
+  padding: 11px 15px;
+  min-height: 40px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.details-button:hover,
+.details-button:focus-visible {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #111111;
+  outline: 2px solid #ffd500;
+  outline-offset: 2px;
+}
+
+/* NENHUM PRODUTO ENCONTRADO */
+.no-results {
+  color: #eeeeee;
+}
+
+/* SEÇÃO EDITORIAL */
+.editorial {
+  background: #202020;
+  color: #ffffff;
+  border-top: 1px solid #414141;
+  border-bottom: 1px solid #414141;
+}
+
+.editorial h2 {
+  color: #ffffff;
+}
+
+.editorial > p {
+  color: #dddddd;
+}
+
+/* RODAPÉ */
+.footer {
+  background: #080808;
+  color: #dddddd;
+  border-top: 2px solid #ffd500;
+}
+
+.footer-logo {
+  color: #ffffff;
+}
+
+.footer-logo span {
+  color: #ffd500;
+}
+
+.footer p {
+  color: #dddddd;
+}
+
+.footer small {
+  color: #aaaaaa;
+}
+
+/* CARRINHO LATERAL */
+.overlay {
+  background: #000000bb;
+}
+
+.cart-drawer {
+  background: #191919;
+  color: #ffffff;
+  border-left: 1px solid #444444;
+}
+
+.drawer-header {
+  border-color: #444444;
+}
+
+.drawer-header h2 {
+  color: #ffffff;
+}
+
+.drawer-header h2 span {
+  color: #cccccc;
+}
+
+.close-button {
+  color: #ffffff;
+}
+
+.close-button:hover {
+  color: #ffd500;
+}
+
+.cart-item {
+  border-color: #444444;
+}
+
+.cart-item h3 {
+  color: #ffffff;
+}
+
+.cart-item small {
+  color: #cccccc;
+}
+
+.cart-item-price {
+  color: #ffd500;
+}
+
+.quantity-controls button {
+  background: #292929;
+  border-color: #666666;
+  color: #ffffff;
+}
+
+.quantity-controls button:hover {
+  background: #ffd500;
+  color: #111111;
+}
+
+.remove-item {
+  color: #ff8585;
+}
+
+.empty-cart {
+  color: #cccccc;
+}
+
+.cart-footer {
+  border-color: #444444;
+}
+
+.subtotal {
+  color: #ffffff;
+}
+
+.subtotal strong {
+  color: #ffd500;
+}
+
+.shipping-note {
+  color: #cccccc;
+}
+
+.text-button {
+  color: #ffd500;
+}
+
+/* JANELA DE DETALHES DO PERFUME */
+.product-dialog {
+  background: #1d1d1d;
+  color: #ffffff;
+}
+
+.product-dialog::backdrop {
+  background: #000000cc;
+}
+
+.dialog-product-info {
+  background: #1d1d1d;
+  color: #ffffff;
+}
+
+.dialog-product-info h2 {
+  color: #ffffff;
+}
+
+.dialog-product-info p {
+  color: #dddddd;
+}
+
+.dialog-product-info .price {
+  color: #ffd500;
+}
+
+.dialog-close {
+  background: #ffd500;
+  color: #111111;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+}
+
+/* AVISO DE PRODUTO ADICIONADO */
+.toast {
+  background: #ffd500;
+  color: #111111;
+  font-weight: 700;
+}
+
+/* ROLAGEM */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffd500;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* ACESSIBILIDADE: FOCO VISÍVEL */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffd500;
+  outline-offset: 3px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 720px) {
+  .main-nav a {
+    color: #ffffff;
   }
-  .dialog-product-info { padding: 22px 18px 20px; }
-  .perfume-spec { padding: 9px; }
-  .perfume-spec strong { font-size: 12px; }
+
+  .product-bottom {
+    gap: 12px;
+  }
+
+  .details-button {
+    width: 100%;
+    min-height: 44px;
+    font-size: 12px;
+  }
 }
