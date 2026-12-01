@@ -1,60 +1,70 @@
 const perfumes = [
   {
     id: 1, name: "Malbec", brand: "O Boticário", category: "masculino", origin: "Nacional",
+    line: "Malbec", version: "Desodorante Colônia (EDT)", gender: "Masculino", volume: "100 ml", family: "Amadeirado",
     description: "Amadeirado, intenso e sofisticado. Uma fragrância marcante para diferentes ocasiões.",
     price: 189.90, tag: "POPULAR",
     image: "https://www.belezanaweb.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_800/v1/imagens/product/B90513/malbec-desodorante-colonia-100ml.png"
   },
   {
     id: 2, name: "Kaiak", brand: "Natura", category: "masculino", origin: "Nacional",
+    line: "Kaiak", version: "Desodorante Colônia", gender: "Masculino", volume: "100 ml", family: "Aromático / fresco",
     description: "Fresco e aromático, com perfil leve para acompanhar a rotina.",
     price: 139.90, tag: "CLÁSSICO",
     image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85"
   },
   {
     id: 3, name: "Lily", brand: "O Boticário", category: "feminino", origin: "Nacional",
+    line: "Lily", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "75 ml", family: "Floral",
     description: "Floral elegante e delicado, com presença sofisticada.",
     price: 249.90, tag: "DESTAQUE",
     image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85"
   },
   {
     id: 4, name: "Good Girl", brand: "Carolina Herrera", category: "feminino", origin: "Importado",
+    line: "Good Girl", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "80 ml", family: "Floral oriental",
     description: "Uma combinação envolvente de notas florais e doces.",
     price: 599.90, tag: "FAVORITO",
     image: "https://cdn.gbmedia.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_800/v1/imagens/product/38273/4f792c37-87ca-4624-b94a-f979c765356e-good-girl-carolina-herrera-eau-de-parfum-perfume-feminino-30ml.png"
   },
   {
     id: 5, name: "La Vie Est Belle", brand: "Lancôme", category: "feminino", origin: "Importado",
+    line: "La Vie Est Belle", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "75 ml", family: "Floral gourmand",
     description: "Doce, floral e sofisticado, com personalidade marcante.",
     price: 629.90, tag: "ELEGANTE",
     image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"
   },
   {
     id: 6, name: "1 Million", brand: "Rabanne", category: "masculino", origin: "Importado",
+    line: "1 Million", version: "Eau de Toilette (EDT)", gender: "Masculino", volume: "100 ml", family: "Amadeirado especiado",
     description: "Notas amadeiradas e especiadas em uma fragrância intensa.",
     price: 569.90, tag: "POPULAR",
     image: "https://cdn.gbmedia.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_800/v1/imagens/product/7519/6b8bebb3-6f36-4196-b0c9-8c641d4dc520-one-million-rabanne-eau-de-toilette-perfume-masculino-100ml.png"
   },
   {
     id: 7, name: "Club de Nuit Intense", brand: "Armaf", category: "masculino", origin: "Importado",
+    line: "Club de Nuit", version: "Eau de Parfum (EDP) — versão Man", gender: "Masculino", volume: "200 ml", family: "Cítrico amadeirado",
     description: "Perfil cítrico e amadeirado, conhecido pela projeção marcante.",
     price: 329.90, tag: "EM ALTA",
     image: "https://cdn.gbmedia.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_800/v1/imagens/product/MP337442/df1c11eb-7919-4555-8014-0dc02acd847f-club-de-nuit-intense-man-armaf-eau-de-parfum-perfume-masculino-200ml.png"
   },
   {
     id: 8, name: "Yara", brand: "Lattafa", category: "arabico", origin: "Árabe",
+    line: "Yara", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "100 ml", family: "Floral gourmand",
     description: "Aroma adocicado e cremoso, com estilo envolvente.",
     price: 259.90, tag: "QUERIDINHO",
     image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85"
   },
   {
     id: 9, name: "Sauvage", brand: "Dior", category: "masculino", origin: "Importado",
+    line: "Sauvage", version: "Eau de Toilette (EDT)", gender: "Masculino", volume: "100 ml", family: "Aromático fougère",
     description: "Aromático, fresco e marcante, com estilo versátil.",
     price: 699.90, tag: "PREMIUM",
     image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"
   },
   {
     id: 10, name: "Asad", brand: "Lattafa", category: "arabico", origin: "Árabe",
+    line: "Asad", version: "Eau de Parfum (EDP)", gender: "Masculino", volume: "100 ml", family: "Ambarado / especiado",
     description: "Notas quentes, especiadas e ambaradas em uma fragrância intensa.",
     price: 229.90, tag: "EM ALTA",
     image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85"
@@ -220,6 +230,16 @@ function showDetails(id) {
   const product = perfumes.find(p => p.id === id);
   if (!product) return;
 
+  const specifications = [
+    ["Marca", product.brand],
+    ["Linha", product.line],
+    ["Versão", product.version],
+    ["Gênero", product.gender],
+    ["Conteúdo", product.volume],
+    ["Família olfativa", product.family],
+    ["Origem", product.origin]
+  ];
+
   document.getElementById("dialog-content").innerHTML = `
     <div class="dialog-product">
       <img src="${product.image}" alt="Frasco do perfume ${product.name} da marca ${product.brand}">
@@ -227,7 +247,16 @@ function showDetails(id) {
         <span class="brand">${product.brand} · ${product.origin}</span>
         <h2>${product.name}</h2>
         <p>${product.description}</p>
+        <div class="perfume-specs">
+          ${specifications.map(([label, value]) => `
+            <div class="perfume-spec">
+              <span>${label}</span>
+              <strong>${value}</strong>
+            </div>
+          `).join("")}
+        </div>
         <div class="price">${money(product.price)}</div>
+        <p class="details-disclaimer">Informações referentes à versão e ao tamanho indicados nesta página. Alguns perfumes possuem outras versões e volumes.</p>
         <button class="primary-button" data-action="dialog-add" data-id="${product.id}">
           Adicionar à sacola <span>→</span>
         </button>
