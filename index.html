@@ -12,7 +12,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="announcement">FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 299</div>
+  <div class="announcement">FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 299 — LOJA DEMONSTRATIVA</div>
 
   <header class="site-header">
     <a class="logo" href="#inicio">ESSENCE<span>.</span></a>
@@ -22,8 +22,9 @@
       <a href="#sobre">Sobre</a>
     </nav>
     <div class="header-actions">
+      <button class="icon-button" id="login-open" aria-label="Entrar na sua conta">Entrar</button>
       <button class="icon-button" id="favorites-toggle" aria-label="Mostrar favoritos">♡ <span class="desktop-label">Favoritos</span></button>
-      <button class="cart-button" id="cart-open" aria-label="Abrir carrinho">Sacola <span id="cart-count">0</span></button>
+      <button class="cart-button" id="cart-open" aria-label="Abrir carrinho">Carrinho <span id="cart-count">0</span></button>
     </div>
   </header>
 
@@ -97,7 +98,7 @@
 
   <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">
     <div class="drawer-header">
-      <div><p class="eyebrow">SUA SELEÇÃO</p><h2>Sacola <span id="drawer-count">(0)</span></h2></div>
+      <div><p class="eyebrow">SUA SELEÇÃO</p><h2>Carrinho <span id="drawer-count">(0)</span></h2></div>
       <button class="close-button" id="cart-close" aria-label="Fechar carrinho">×</button>
     </div>
     <div class="cart-items" id="cart-items"></div>
@@ -112,6 +113,23 @@
   <dialog class="product-dialog" id="product-dialog">
     <button class="close-button dialog-close" id="dialog-close" aria-label="Fechar">×</button>
     <div id="dialog-content"></div>
+  </dialog>
+
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
+    <button class="close-button login-close" id="login-close" aria-label="Fechar">×</button>
+    <div class="login-content">
+      <p class="eyebrow">BEM-VINDO À ESSENCE</p>
+      <h2 id="login-title">Acesse sua conta</h2>
+      <p class="login-description">Entre para acompanhar sua experiência na nossa loja.</p>
+      <form id="login-form">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+        <label for="login-password">Senha</label>
+        <input id="login-password" name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required minlength="6">
+        <button class="primary-button login-submit" type="submit">Entrar na conta <span>→</span></button>
+      </form>
+      <p class="login-demo-note">Área demonstrativa: o login ainda não está conectado a um sistema real de usuários.</p>
+    </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

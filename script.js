@@ -4,7 +4,7 @@ const perfumes = [
     line: "Malbec", version: "Desodorante Colônia (EDT)", gender: "Masculino", volume: "100 ml", family: "Amadeirado",
     description: "Amadeirado, intenso e sofisticado. Uma fragrância marcante para diferentes ocasiões.",
     price: 189.90, tag: "POPULAR",
-    image: "https://www.belezanaweb.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_800/v1/imagens/product/B90513/malbec-desodorante-colonia-100ml.png"
+    image: "https://cdn.shopify.com/s/files/1/0630/3029/6801/files/BT_11_24_MALBEC_DES_COL_REGULAR_RPCK_2024_100ml_84387_planta.jpg?v=1739401627"
   },
   {
     id: 2, name: "Kaiak", brand: "Natura", category: "masculino", origin: "Nacional",
@@ -160,7 +160,7 @@ function addToCart(id) {
   if (item) item.quantity += 1;
   else cart.push({ id, quantity: 1 });
   renderCart();
-  showToast("Perfume adicionado à sacola!");
+  showToast("Perfume adicionado ao carrinho!");
 }
 
 function changeQuantity(id, amount) {
@@ -174,7 +174,7 @@ function changeQuantity(id, amount) {
 function removeFromCart(id) {
   cart = cart.filter(entry => entry.id !== id);
   renderCart();
-  showToast("Produto removido da sacola.");
+  showToast("Produto removido do carrinho.");
 }
 
 function renderCart() {
@@ -189,7 +189,7 @@ function renderCart() {
   cartSubtotal.textContent = money(subtotal);
 
   if (!cart.length) {
-    cartItemsElement.innerHTML = `<div class="empty-cart">Sua sacola está vazia.<br>Escolha um perfume para começar.</div>`;
+    cartItemsElement.innerHTML = `<div class="empty-cart">Seu carrinho está vazio.<br>Escolha um perfume para começar.</div>`;
     return;
   }
 
@@ -258,7 +258,7 @@ function showDetails(id) {
         <div class="price">${money(product.price)}</div>
         <p class="details-disclaimer">Informações referentes à versão e ao tamanho indicados nesta página. Alguns perfumes possuem outras versões e volumes.</p>
         <button class="primary-button" data-action="dialog-add" data-id="${product.id}">
-          Adicionar à sacola <span>→</span>
+          Adicionar ao carrinho <span>→</span>
         </button>
       </div>
     </div>
@@ -330,10 +330,30 @@ document.getElementById("dialog-close").addEventListener("click", () => dialog.c
 
 document.getElementById("checkout-button").addEventListener("click", () => {
   if (!cart.length) {
-    showToast("Sua sacola está vazia.");
+    showToast("Seu carrinho está vazio.");
     return;
   }
   alert("Esta é uma loja demonstrativa. Para aceitar pagamentos e registrar pedidos, será necessário integrar um sistema de vendas e pagamento.");
+});
+
+
+// LOGIN DEMONSTRATIVO — não autentica em um servidor nem armazena a senha.
+const loginDialog = document.getElementById("login-dialog");
+const loginForm = document.getElementById("login-form");
+const loginOpenButton = document.getElementById("login-open");
+
+loginOpenButton.addEventListener("click", () => loginDialog.showModal());
+document.getElementById("login-close").addEventListener("click", () => loginDialog.close());
+
+loginForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!loginForm.reportValidity()) return;
+
+  const email = document.getElementById("login-email").value.trim();
+  loginDialog.close();
+  loginOpenButton.textContent = "Minha conta";
+  showToast(`Olá! A demonstração de login foi concluída para ${email}.`);
+  loginForm.reset();
 });
 
 renderProducts();
