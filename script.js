@@ -141,19 +141,7 @@ function renderProducts() {
         <p class="product-description">${product.description}</p>
         <div class="product-bottom">
           <span class="price">${money(product.price)}</span>
-          <button class="details-button" data-action="details" data-id="${product.id}" aria-expanded="false">Ver detalhes</button>
-        </div>
-        <div class="product-extra-details" id="product-details-${product.id}" hidden>
-          <div class="perfume-specs">
-            ${[
-              ["Marca", product.brand], ["Linha", product.line], ["Versão", product.version],
-              ["Gênero", product.gender], ["Conteúdo", product.volume],
-              ["Família olfativa", product.family], ["Origem", product.origin]
-            ].map(([label, value]) => `
-              <div class="perfume-spec"><span>${label}</span><strong>${value}</strong></div>
-            `).join("")}
-          </div>
-          <p class="details-disclaimer">Informações referentes à versão e ao tamanho indicados nesta página.</p>
+          <button class="details-button" data-action="details" data-id="${product.id}">Ver detalhes</button>
         </div>
       </div>
     </article>
@@ -290,14 +278,7 @@ productGrid.addEventListener("click", event => {
     showToast(favorites.has(id) ? "Adicionado aos favoritos." : "Removido dos favoritos.");
   }
 
-  if (button.dataset.action === "details") {
-    const card = button.closest(".product-info");
-    const details = card.querySelector(".product-extra-details");
-    const isOpen = !details.hidden;
-    details.hidden = isOpen;
-    button.textContent = isOpen ? "Ver detalhes" : "Ocultar detalhes";
-    button.setAttribute("aria-expanded", String(!isOpen));
-  }
+  if (button.dataset.action === "details") showDetails(id);
 });
 
 cartItemsElement.addEventListener("click", event => {
@@ -381,16 +362,17 @@ function openLogin() {
   document.getElementById("login-content").hidden = false;
 }
 function orderStatusLabel(status) {
-  return ({pending:"Aguardando envio", shipped:"Pedido enviado", delivered:"Entregue", return:"Devolução solicitada", refunded:"Reembolso concluído"})[status] || "Em atualização";
+  return ({pending:"Aguardando envio", shipped:"Pedido enviado", delivered:"Entregue", return:"Devolução solicitada", refunded:"Reembolso concluído"})[status] || status;
 }
 function renderProfile(tab = activeProfileTab) {
   activeProfileTab = tab;
   profileTabs.forEach(button => button.classList.toggle("active", button.dataset.profileTab === tab));
   const myOrders = orders.filter(order => order.email === currentAccount.email);
   const orderMarkup = list => list.length ? list.map(order => `
-    <article class="account-order"><div><strong>Compra realizada</strong><small>${new Date(order.date).toLocaleDateString("pt-BR")}</small></div>
+    <article class="account-order"><div><strong>Pedido #${order.id}</strong><small>${new Date(order.date).toLocaleDateString("pt-BR")}</small></div>
       <span class="order-status status-${order.status}">${orderStatusLabel(order.status)}</span>
       <p>${order.items.map(item => `${item.quantity}× ${item.name}`).join(" · ")}</p><strong>${money(order.total)}</strong>
+      <div class="order-actions"><button data-order-action="shipped" data-order-id="${order.id}">Marcar como enviado (demo)</button><button data-order-action="delivered" data-order-id="${order.id}">Marcar como entregue (demo)</button><button data-order-action="return" data-order-id="${order.id}">Solicitar devolução</button><button data-order-action="refunded" data-order-id="${order.id}">Registrar reembolso (demo)</button></div>
     </article>`).join("") : `<p class="profile-empty">Você ainda não possui compras nesta conta.</p>`;
   if (tab === "overview") profilePanel.innerHTML = `<div class="profile-summary"><div><strong>${myOrders.length}</strong><span>Compras</span></div><div><strong>${myOrders.filter(o=>o.status==="pending").length}</strong><span>Aguardando envio</span></div><div><strong>${myOrders.filter(o=>o.status==="shipped").length}</strong><span>Enviados</span></div></div><h3>Pedidos recentes</h3>${orderMarkup}`;
   if (tab === "orders") profilePanel.innerHTML = `<h3>Todos os pedidos</h3>${orderMarkup}`;
@@ -398,7 +380,7 @@ function renderProfile(tab = activeProfileTab) {
   if (tab === "returns") { const returned=myOrders.filter(o=>["return","refunded"].includes(o.status)); profilePanel.innerHTML=`<h3>Devoluções e reembolsos</h3>${orderMarkup && returned.length ? orderMarkupFor(returned) : `<p class="profile-empty">Nenhuma devolução ou solicitação de reembolso registrada.</p>`}`; }
   if (tab === "account") profilePanel.innerHTML = `<h3>Meus dados</h3><div class="account-data"><p><b>Nome:</b> ${currentAccount.name}</p><p><b>E-mail:</b> ${currentAccount.email}</p><p><b>Telefone:</b> ${currentAccount.phone}</p><p><b>CPF:</b> ${currentAccount.cpf}</p><p><b>Endereço:</b> ${currentAccount.address}, ${currentAccount.number} ${currentAccount.complement || ""} — ${currentAccount.city}/${currentAccount.state}, ${currentAccount.zip}</p></div>`;
 }
-function orderMarkupFor(list) { return list.map(order=>`<article class="account-order"><div><strong>Compra realizada</strong><small>${new Date(order.date).toLocaleDateString("pt-BR")}</small></div><span class="order-status status-${order.status}">${orderStatusLabel(order.status)}</span><p>${order.items.map(item=>`${item.quantity}× ${item.name}`).join(" · ")}</p><strong>${money(order.total)}</strong></article>`).join(""); }
+function orderMarkupFor(list) { return list.map(order=>`<article class="account-order"><div><strong>Pedido #${order.id}</strong><small>${new Date(order.date).toLocaleDateString("pt-BR")}</small></div><span class="order-status status-${order.status}">${orderStatusLabel(order.status)}</span><p>${order.items.map(item=>`${item.quantity}× ${item.name}`).join(" · ")}</p><strong>${money(order.total)}</strong></article>`).join(""); }
 function openProfile() { if (!currentAccount) { loginDialog.showModal(); return; } document.getElementById("profile-welcome").textContent = `Olá, ${currentAccount.name}! Acompanhe sua experiência na ESSENCE.`; renderProfile("overview"); profileDialog.showModal(); }
 
 loginOpenButton.addEventListener("click", () => { openLogin(); loginDialog.showModal(); });
