@@ -4,6 +4,7 @@ const perfumes = [
     line: "Malbec", version: "Desodorante Colônia (EDT)", gender: "Masculino", volume: "100 ml", family: "Amadeirado",
     description: "Amadeirado, intenso e sofisticado. Uma fragrância marcante para diferentes ocasiões.",
     price: 189.90, tag: "POPULAR",
+    photoBg: "#292724",
     image: "https://cdn.shopify.com/s/files/1/0630/3029/6801/files/BT_11_24_MALBEC_DES_COL_REGULAR_RPCK_2024_100ml_84387_planta.jpg?v=1739401627"
   },
   {
@@ -11,6 +12,7 @@ const perfumes = [
     line: "Kaiak", version: "Desodorante Colônia", gender: "Masculino", volume: "100 ml", family: "Aromático / fresco",
     description: "Fresco e aromático, com perfil leve para acompanhar a rotina.",
     price: 139.90, tag: "CLÁSSICO",
+    photoBg: "#dce5e5",
     image: "https://production.na01.natura.com/dw/image/v2/BFKR_PRD/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw0db74c67/produto-joia/background/desktop/108400.jpg"
   },
   {
@@ -18,6 +20,7 @@ const perfumes = [
     line: "Lily", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "75 ml", family: "Floral",
     description: "Floral elegante e delicado, com presença sofisticada.",
     price: 249.90, tag: "DESTAQUE",
+    photoBg: "#e9e2d6",
     image: "https://cdn.gbmedia.com.br/images/w_1500%2Cf_webp%2Cfl_progressive%2Cq_auto%3Aeco%2Cw_800/v1/imagens/products/B77524/Lily-Eau-de-Parfum-75ml-B77524_.jpg"
   },
   {
@@ -25,6 +28,7 @@ const perfumes = [
     line: "Good Girl", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "80 ml", family: "Floral oriental",
     description: "Uma combinação envolvente de notas florais e doces.",
     price: 599.90, tag: "FAVORITO",
+    photoBg: "#eadfd8",
     image: "https://medias.carolinaherrera.com/cdn-cgi/image/width=800,fit=contain,quality=90,format=auto/medias/sys_master/images/h6f/hf5/11053522812958/11053522747422/11053522747422.jpg"
   },
   {
@@ -32,6 +36,7 @@ const perfumes = [
     line: "La Vie Est Belle", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "75 ml", family: "Floral gourmand",
     description: "Doce, floral e sofisticado, com personalidade marcante.",
     price: 629.90, tag: "ELEGANTE",
+    photoBg: "#f0e2e3",
     image: "https://www.lancome.com.br/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-lancome-latam-master-catalog/default/dwc97ce4dd/images/PACKSHOTS/FRAGRANCE/LVEB/00027-LAC-La-Vie-est-Belle-Eau-de-Parfum/lan_dmi_frag_la-vie-est-belle-edp-50ml_03605532612768_v1.webp?q=70&sfrm=jpg&sh=800&sm=cut&sw=800"
   },
   {
@@ -39,6 +44,7 @@ const perfumes = [
     line: "1 Million", version: "Eau de Toilette (EDT)", gender: "Masculino", volume: "100 ml", family: "Amadeirado especiado",
     description: "Notas amadeiradas e especiadas em uma fragrância intensa.",
     price: 569.90, tag: "POPULAR",
+    photoBg: "#d9c4a0",
     image: "https://medias.rabanne.com/cdn-cgi/image/width=700,quality=90,format=auto/https://medias.rabanne.com/medias/sys_master/images/hc4/h76/11035894480926/11035894415390/11035894415390.jpg"
   },
   {
@@ -46,6 +52,7 @@ const perfumes = [
     line: "Club de Nuit", version: "Eau de Parfum (EDP) — versão Man", gender: "Masculino", volume: "200 ml", family: "Cítrico amadeirado",
     description: "Perfil cítrico e amadeirado, conhecido pela projeção marcante.",
     price: 329.90, tag: "EM ALTA",
+    photoBg: "#d8d9d7",
     image: "https://cdn.gbmedia.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_800/v1/imagens/product/MP337442/df1c11eb-7919-4555-8014-0dc02acd847f-club-de-nuit-intense-man-armaf-eau-de-parfum-perfume-masculino-200ml.png"
   },
   {
@@ -53,6 +60,7 @@ const perfumes = [
     line: "Yara", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "100 ml", family: "Floral gourmand",
     description: "Aroma adocicado e cremoso, com estilo envolvente.",
     price: 259.90, tag: "QUERIDINHO",
+    photoBg: "#ead0d4",
     image: "https://cdn.dooca.store/181275/products/frasco-lattafa-yara-100ml-edp-perfume-feminino-rosa-dourado-ambar-perfumes.jpg?v=1771294241&webp=0"
   },
   {
@@ -60,6 +68,7 @@ const perfumes = [
     line: "Sauvage", version: "Eau de Toilette (EDT)", gender: "Masculino", volume: "100 ml", family: "Aromático fougère",
     description: "Aromático, fresco e marcante, com estilo versátil.",
     price: 699.90, tag: "PREMIUM",
+    photoBg: "#cbd3d8",
     image: "https://www.dior.com/dw/image/v2/BGXS_PRD/on/demandware.static/-/Sites-master_dior/default/dw2ab6f7db/Y0685240/Y0685240_F068522009_E01_RHC.jpg?sw=800"
   },
   {
@@ -67,6 +76,7 @@ const perfumes = [
     line: "Asad", version: "Eau de Parfum (EDP)", gender: "Masculino", volume: "100 ml", family: "Ambarado / especiado",
     description: "Notas quentes, especiadas e ambaradas em uma fragrância intensa.",
     price: 229.90, tag: "EM ALTA",
+    photoBg: "#c9bba7",
     image: "https://perfumy.pl/hpeciai/09b3a8c68311f1ebb52114dc6d452226/pol_pl_Lattafa-Asad-woda-perfumowana-100-ml-14337_1.jpg"
   }
 ];
@@ -126,7 +136,7 @@ function renderProducts() {
 
   productGrid.innerHTML = visible.map(product => `
     <article class="product-card">
-      <div class="product-photo">
+      <div class="product-photo" style="--photo-bg: ${product.photoBg}">
         <img src="${product.image}" alt="Frasco do perfume ${product.name} da marca ${product.brand}" loading="lazy">
         <span class="product-tag">${product.tag}</span>
         <button class="favorite-button ${favorites.has(product.id) ? "is-favorite" : ""}"
@@ -197,7 +207,7 @@ function renderCart() {
     const product = perfumes.find(p => p.id === item.id);
     return `
       <div class="cart-item">
-        <img src="${product.image}" alt="">
+        <img src="${product.image}" alt="" style="--photo-bg: ${product.photoBg}">
         <div>
           <h3>${product.name}</h3>
           <small>${product.brand}</small>
@@ -242,7 +252,9 @@ function showDetails(id) {
 
   document.getElementById("dialog-content").innerHTML = `
     <div class="dialog-product">
-      <img src="${product.image}" alt="Frasco do perfume ${product.name} da marca ${product.brand}">
+      <div class="dialog-product-photo" style="--photo-bg: ${product.photoBg}">
+        <img src="${product.image}" alt="Frasco do perfume ${product.name} da marca ${product.brand}">
+      </div>
       <div class="dialog-product-info">
         <span class="brand">${product.brand} · ${product.origin}</span>
         <h2>${product.name}</h2>
