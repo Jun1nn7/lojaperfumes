@@ -7,11 +7,12 @@ const perfumes = [
     image: "https://cdn.shopify.com/s/files/1/0630/3029/6801/files/BT_11_24_MALBEC_DES_COL_REGULAR_RPCK_2024_100ml_84387_planta.jpg?v=1739401627"
   },
   {
-    id: 2, name: "Kaiak", brand: "Natura", category: "masculino", origin: "Nacional",
-    line: "Kaiak", version: "Desodorante Colônia", gender: "Masculino", volume: "100 ml", family: "Aromático / fresco",
-    description: "Fresco e aromático, com perfil leve para acompanhar a rotina.",
-    price: 139.90, tag: "CLÁSSICO",
-    image: "https://production.na01.natura.com/dw/image/v2/BFKR_PRD/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw0db74c67/produto-joia/background/desktop/108400.jpg"
+    id: 2, name: "Homem Sagaz", brand: "Natura", category: "masculino", origin: "Nacional",
+    line: "Homem Sagaz", version: "Deo Parfum", gender: "Masculino", volume: "100 ml", family: "Amadeirado especiado",
+    description: "Uma fragrância masculina intensa, com notas amadeiradas e especiadas, em um frasco vermelho marcante.",
+    price: 139.90, tag: "NATURA",
+    image: "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lnyr24fiws7ga",
+    photoBg: "#a9232c"
   },
   {
     id: 3, name: "Lily", brand: "O Boticário", category: "feminino", origin: "Nacional",
@@ -67,7 +68,8 @@ const perfumes = [
     line: "Asad", version: "Eau de Parfum (EDP)", gender: "Masculino", volume: "100 ml", family: "Ambarado / especiado",
     description: "Notas quentes, especiadas e ambaradas em uma fragrância intensa.",
     price: 229.90, tag: "EM ALTA",
-    image: "https://perfumy.pl/hpeciai/09b3a8c68311f1ebb52114dc6d452226/pol_pl_Lattafa-Asad-woda-perfumowana-100-ml-14337_1.jpg"
+    image: "https://media.douglas.nl/medias/Xgvjvh1191647-0-global.jpg?context=bWFzdGVyfGltYWdlc3wxNjQzMDl8aW1hZ2UvanBlZ3xhREl5TDJnNU5DODJNemN6TWpNeE5EUXdOamswTWk5WVozWnFkbWd4TVRreE5qUTNYekJmWjJ4dlltRnNMbXB3Wnd8ZWRmODJjMGQwMmM0N2MxZjFlOWVkYjhjZWNkMGQ4OWFmODQ4MGJlOTUzMjQxOTVlYTQ1YWUxYTliODVmN2RlOQ&grid=true",
+    photoBg: "#d8d2c8"
   }
 ];
 
@@ -126,8 +128,8 @@ function renderProducts() {
 
   productGrid.innerHTML = visible.map(product => `
     <article class="product-card">
-      <div class="product-photo">
-        <img src="${product.image}" alt="Frasco do perfume ${product.name} da marca ${product.brand}" loading="lazy">
+      <div class="product-photo" style="--photo-bg: ${product.photoBg || "#282828"}">
+        <img class="product-image product-image-${product.id}" src="${product.image}" alt="Frasco do perfume ${product.name} da marca ${product.brand}" loading="lazy">
         <span class="product-tag">${product.tag}</span>
         <button class="favorite-button ${favorites.has(product.id) ? "is-favorite" : ""}"
           data-action="favorite" data-id="${product.id}"
@@ -197,7 +199,7 @@ function renderCart() {
     const product = perfumes.find(p => p.id === item.id);
     return `
       <div class="cart-item">
-        <img src="${product.image}" alt="">
+        <img src="${product.image}" alt="" style="background: ${product.photoBg || "#282828"}">
         <div>
           <h3>${product.name}</h3>
           <small>${product.brand}</small>

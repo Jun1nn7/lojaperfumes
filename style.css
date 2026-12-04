@@ -690,3 +690,13 @@ button { -webkit-tap-highlight-color: transparent; }
   .product-photo { height: 230px; }
   .dialog-product-photo img { padding: 6px; }
 }
+
+
+/* Fundos personalizados e integração das fotos dos novos produtos */
+.product-photo {
+  background: var(--photo-bg, #282828);
+}
+.product-photo .product-image-2,
+.product-photo .product-image-10 {
+  mix-blend-mode: multiply;
+}
