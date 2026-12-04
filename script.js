@@ -73,6 +73,362 @@ const perfumes = [
   }
 ];
 
+const perfumeAIProfiles = {
+  "1": {
+    "intensity": "Alta",
+    "sweetness": "Baixa a moderada",
+    "freshness": "Moderada",
+    "character": "Amadeirado, elegante e marcante",
+    "bestMoments": [
+      "Encontros",
+      "Eventos noturnos",
+      "Uso cotidiano (para quem gosta de presença)"
+    ],
+    "period": [
+      "Noite",
+      "Dia (com moderação)"
+    ],
+    "climates": [
+      "Ameno",
+      "Frio"
+    ],
+    "versatility": "Média",
+    "projection": "Marcante",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Sofisticado",
+      "Clássico",
+      "Marcante"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  },
+  "2": {
+    "intensity": "Alta",
+    "sweetness": "Baixa a moderada",
+    "freshness": "Baixa a moderada",
+    "character": "Amadeirado e especiado, com perfil intenso",
+    "bestMoments": [
+      "Encontros",
+      "Eventos",
+      "Uso noturno"
+    ],
+    "period": [
+      "Noite",
+      "Dia (em pouca quantidade)"
+    ],
+    "climates": [
+      "Ameno",
+      "Frio"
+    ],
+    "versatility": "Média",
+    "projection": "Marcante",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Elegante",
+      "Intenso",
+      "Contemporâneo"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  },
+  "3": {
+    "intensity": "Moderada",
+    "sweetness": "Moderada",
+    "freshness": "Moderada",
+    "character": "Floral, delicado e sofisticado",
+    "bestMoments": [
+      "Trabalho",
+      "Encontros",
+      "Eventos durante o dia",
+      "Ocasiões especiais"
+    ],
+    "period": [
+      "Dia",
+      "Noite"
+    ],
+    "climates": [
+      "Ameno",
+      "Quente (aplicação moderada)"
+    ],
+    "versatility": "Alta",
+    "projection": "Moderada",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Delicado",
+      "Elegante",
+      "Clássico"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  },
+  "4": {
+    "intensity": "Alta",
+    "sweetness": "Alta",
+    "freshness": "Baixa",
+    "character": "Floral oriental, adocicado e envolvente",
+    "bestMoments": [
+      "Jantar",
+      "Encontro romântico",
+      "Festas",
+      "Eventos noturnos"
+    ],
+    "period": [
+      "Noite",
+      "Dia (em pouca quantidade)"
+    ],
+    "climates": [
+      "Ameno",
+      "Frio"
+    ],
+    "versatility": "Média",
+    "projection": "Marcante",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Sensual",
+      "Ousado",
+      "Sofisticado"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  },
+  "5": {
+    "intensity": "Alta",
+    "sweetness": "Alta",
+    "freshness": "Baixa",
+    "character": "Floral gourmand, doce e sofisticado",
+    "bestMoments": [
+      "Jantar",
+      "Encontros",
+      "Festas",
+      "Eventos especiais"
+    ],
+    "period": [
+      "Noite",
+      "Dia (em pouca quantidade)"
+    ],
+    "climates": [
+      "Ameno",
+      "Frio"
+    ],
+    "versatility": "Média",
+    "projection": "Marcante",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Elegante",
+      "Doce",
+      "Marcante"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  },
+  "6": {
+    "intensity": "Alta",
+    "sweetness": "Moderada a alta",
+    "freshness": "Moderada",
+    "character": "Amadeirado especiado, quente e marcante",
+    "bestMoments": [
+      "Festas",
+      "Baladas",
+      "Encontros",
+      "Eventos noturnos"
+    ],
+    "period": [
+      "Noite",
+      "Dia (em pouca quantidade)"
+    ],
+    "climates": [
+      "Ameno",
+      "Frio"
+    ],
+    "versatility": "Média",
+    "projection": "Marcante",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Ousado",
+      "Moderno",
+      "Marcante"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  },
+  "7": {
+    "intensity": "Alta",
+    "sweetness": "Baixa",
+    "freshness": "Alta na abertura",
+    "character": "Cítrico amadeirado, intenso e de presença",
+    "bestMoments": [
+      "Uso cotidiano",
+      "Trabalho",
+      "Passeios",
+      "Eventos"
+    ],
+    "period": [
+      "Dia",
+      "Noite"
+    ],
+    "climates": [
+      "Quente",
+      "Ameno"
+    ],
+    "versatility": "Alta",
+    "projection": "Marcante",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Versátil",
+      "Confiante",
+      "Marcante"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  },
+  "8": {
+    "intensity": "Moderada",
+    "sweetness": "Alta",
+    "freshness": "Baixa a moderada",
+    "character": "Floral gourmand, doce e cremoso",
+    "bestMoments": [
+      "Passeios",
+      "Encontros",
+      "Uso cotidiano",
+      "Ocasiões descontraídas"
+    ],
+    "period": [
+      "Dia",
+      "Noite"
+    ],
+    "climates": [
+      "Ameno",
+      "Frio",
+      "Quente (aplicação moderada)"
+    ],
+    "versatility": "Alta",
+    "projection": "Moderada",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Doce",
+      "Delicado",
+      "Aconchegante"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  },
+  "9": {
+    "intensity": "Moderada a alta",
+    "sweetness": "Baixa",
+    "freshness": "Alta",
+    "character": "Aromático fougère, fresco e versátil",
+    "bestMoments": [
+      "Trabalho",
+      "Faculdade",
+      "Passeios",
+      "Uso cotidiano",
+      "Eventos informais"
+    ],
+    "period": [
+      "Dia",
+      "Noite"
+    ],
+    "climates": [
+      "Quente",
+      "Ameno"
+    ],
+    "versatility": "Alta",
+    "projection": "Moderada a marcante",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Fresco",
+      "Moderno",
+      "Versátil"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  },
+  "10": {
+    "intensity": "Alta",
+    "sweetness": "Moderada",
+    "freshness": "Baixa",
+    "character": "Ambarado e especiado, quente e intenso",
+    "bestMoments": [
+      "Festas",
+      "Jantares",
+      "Encontros",
+      "Eventos noturnos"
+    ],
+    "period": [
+      "Noite",
+      "Dia (em pouca quantidade)"
+    ],
+    "climates": [
+      "Ameno",
+      "Frio"
+    ],
+    "versatility": "Média",
+    "projection": "Marcante",
+    "longevity": "A confirmar por testes/avaliações da versão",
+    "style": [
+      "Intenso",
+      "Quente",
+      "Marcante"
+    ],
+    "notes": {
+      "top": [],
+      "heart": [],
+      "base": []
+    }
+  }
+};
+perfumes.forEach(product => { product.aiProfile = perfumeAIProfiles[product.id] || {}; });
+
+
+/* MODELO PARA CADASTRAR NOVOS PERFUMES
+   Copie a estrutura abaixo para um novo objeto dentro do array `perfumes`.
+   Preencha os campos com dados confirmados da versão exata do produto.
+   Use [] quando ainda não tiver notas confirmadas; não invente notas ou fixação.
+
+   aiProfile: {
+     intensity: "Baixa | Moderada | Alta",
+     sweetness: "Baixa | Moderada | Alta",
+     freshness: "Baixa | Moderada | Alta",
+     character: "Descrição curta do perfil",
+     bestMoments: ["Trabalho", "Jantar", "Festa"],
+     period: ["Dia", "Noite"],
+     climates: ["Quente", "Ameno", "Frio"],
+     versatility: "Baixa | Média | Alta",
+     projection: "Suave | Moderada | Marcante | A confirmar",
+     longevity: "Informação confirmada ou 'A confirmar'",
+     style: ["Elegante", "Fresco", "Doce"],
+     notes: { top: [], heart: [], base: [] }
+   }
+*/
+
 const productGrid = document.getElementById("product-grid");
 const searchInput = document.getElementById("search-input");
 const sortSelect = document.getElementById("sort-select");
@@ -241,6 +597,21 @@ function showDetails(id) {
     ["Família olfativa", product.family],
     ["Origem", product.origin]
   ];
+  const profile = product.aiProfile || {};
+  const profileRows = [
+    ["Intensidade", profile.intensity],
+    ["Doçura", profile.sweetness],
+    ["Frescor", profile.freshness],
+    ["Projeção", profile.projection],
+    ["Versatilidade", profile.versatility],
+    ["Estilo", profile.character],
+    ["Melhores ocasiões", profile.bestMoments?.join(" · ")],
+    ["Período de uso", profile.period?.join(" · ")],
+    ["Clima indicado", profile.climates?.join(" · ")],
+    ["Fixação", profile.longevity]
+  ].filter(([, value]) => value);
+  const noteGroups = profile.notes || {};
+  const noteLabels = [["top", "Notas de saída"], ["heart", "Notas de coração"], ["base", "Notas de fundo"]];
 
   document.getElementById("dialog-content").innerHTML = `
     <div class="dialog-product">
@@ -251,6 +622,7 @@ function showDetails(id) {
         <span class="brand">${product.brand} · ${product.origin}</span>
         <h2>${product.name}</h2>
         <p>${product.description}</p>
+        <h3 class="details-section-title">Informações do produto</h3>
         <div class="perfume-specs">
           ${specifications.map(([label, value]) => `
             <div class="perfume-spec">
@@ -259,8 +631,23 @@ function showDetails(id) {
             </div>
           `).join("")}
         </div>
+        <h3 class="details-section-title">Perfil da fragrância</h3>
+        <div class="perfume-specs perfume-ai-profile">
+          ${profileRows.map(([label, value]) => `
+            <div class="perfume-spec">
+              <span>${label}</span>
+              <strong>${value}</strong>
+            </div>
+          `).join("")}
+        </div>
+        <div class="perfume-notes">
+          <h3 class="details-section-title">Pirâmide olfativa</h3>
+          ${noteLabels.map(([key, label]) => `
+            <div class="perfume-note-row"><span>${label}</span><strong>${(noteGroups[key] || []).length ? noteGroups[key].join(", ") : "Não cadastradas — adicionar após confirmação da marca ou fornecedor"}</strong></div>
+          `).join("")}
+        </div>
         <div class="price">${money(product.price)}</div>
-        <p class="details-disclaimer">Informações referentes à versão e ao tamanho indicados nesta página. Alguns perfumes possuem outras versões e volumes.</p>
+        <p class="details-disclaimer">Características de uso e intensidade são classificações orientativas da ESSENCE, não garantias de desempenho. Notas olfativas e fixação devem ser confirmadas para cada versão. Perfumes da mesma linha podem ter diferenças.</p>
         <button class="primary-button" data-action="dialog-add" data-id="${product.id}">
           Adicionar ao carrinho <span>→</span>
         </button>

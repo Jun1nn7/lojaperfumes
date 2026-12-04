@@ -739,3 +739,36 @@ button { -webkit-tap-highlight-color: transparent; }
     max-height: 260px;
   }
 }
+
+
+/* PERFIL OLFATIVO DETALHADO PARA O CONSULTOR ESSENCE AI */
+.details-section-title {
+  color: #ffd500;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin: 22px 0 10px;
+}
+.perfume-ai-profile .perfume-spec strong { font-size: 12px; }
+.perfume-notes {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #454545;
+  background: rgba(255,255,255,.025);
+}
+.perfume-notes .details-section-title { margin: 0 0 10px; }
+.perfume-note-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid #454545;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.perfume-note-row span { color: #bdbdbd; }
+.perfume-note-row strong { color: #fff; font-weight: 500; }
+@media (max-width: 600px) {
+  .perfume-note-row { grid-template-columns: 1fr; gap: 3px; }
+}
