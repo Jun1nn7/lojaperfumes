@@ -622,6 +622,7 @@ function showDetails(id) {
         <span class="brand">${product.brand} · ${product.origin}</span>
         <h2>${product.name}</h2>
         <p>${product.description}</p>
+        <div class="price">${money(product.price)}</div>
         <h3 class="details-section-title">Informações do produto</h3>
         <div class="perfume-specs">
           ${specifications.map(([label, value]) => `
@@ -646,7 +647,6 @@ function showDetails(id) {
             <div class="perfume-note-row"><span>${label}</span><strong>${(noteGroups[key] || []).length ? noteGroups[key].join(", ") : "Não cadastradas — adicionar após confirmação da marca ou fornecedor"}</strong></div>
           `).join("")}
         </div>
-        <div class="price">${money(product.price)}</div>
         <p class="details-disclaimer">Características de uso e intensidade são classificações orientativas da ESSENCE, não garantias de desempenho. Notas olfativas e fixação devem ser confirmadas para cada versão. Perfumes da mesma linha podem ter diferenças.</p>
         <button class="primary-button" data-action="dialog-add" data-id="${product.id}">
           Adicionar ao carrinho <span>→</span>
