@@ -11,8 +11,8 @@ const perfumes = [
     line: "Homem Sagaz", version: "Deo Parfum", gender: "Masculino", volume: "100 ml", family: "Amadeirado especiado",
     description: "Uma fragrância masculina intensa, com notas amadeiradas e especiadas, em um frasco vermelho marcante.",
     price: 139.90, tag: "NATURA",
-    image: "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lnyr24fiws7ga",
-    photoBg: "#a9232c"
+    image: "https://production.na01.natura.com/dw/image/v2/BFKR_PRD/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw38d49568/produto-joia/background/mobile/81951.jpg?q=80&sw=600",
+    photoBg: "#21100f"
   },
   {
     id: 3, name: "Lily", brand: "O Boticário", category: "feminino", origin: "Nacional",
@@ -244,7 +244,9 @@ function showDetails(id) {
 
   document.getElementById("dialog-content").innerHTML = `
     <div class="dialog-product">
-      <img src="${product.image}" alt="Frasco do perfume ${product.name} da marca ${product.brand}">
+      <div class="dialog-product-photo" style="--photo-bg: ${product.photoBg || "#242424"}">
+        <img src="${product.image}" alt="Frasco do perfume ${product.name} da marca ${product.brand}">
+      </div>
       <div class="dialog-product-info">
         <span class="brand">${product.brand} · ${product.origin}</span>
         <h2>${product.name}</h2>

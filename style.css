@@ -700,3 +700,42 @@ button { -webkit-tap-highlight-color: transparent; }
 .product-photo .product-image-10 {
   mix-blend-mode: multiply;
 }
+
+
+/* Natura Homem Sagaz: imagem oficial com o fundo original da fotografia */
+.product-photo .product-image-2 {
+  mix-blend-mode: normal;
+  object-fit: cover;
+  object-position: center;
+}
+.dialog-product-photo {
+  width: 100%;
+  min-height: 440px;
+  max-height: 650px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--photo-bg, #21100f);
+}
+.dialog-product-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  max-height: 650px;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
+  background: var(--photo-bg, #21100f);
+}
+@media (max-width: 700px) {
+  .dialog-product-photo {
+    min-height: 220px;
+    max-height: 260px;
+  }
+  .dialog-product-photo img {
+    min-height: 220px;
+    max-height: 260px;
+  }
+}
