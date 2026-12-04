@@ -11,35 +11,35 @@ const perfumes = [
     line: "Kaiak", version: "Desodorante Colônia", gender: "Masculino", volume: "100 ml", family: "Aromático / fresco",
     description: "Fresco e aromático, com perfil leve para acompanhar a rotina.",
     price: 139.90, tag: "CLÁSSICO",
-    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85"
+    image: "https://production.na01.natura.com/dw/image/v2/BFKR_PRD/on/demandware.static/-/Sites-natura-br-storefront-catalog/default/dw0db74c67/produto-joia/background/desktop/108400.jpg"
   },
   {
     id: 3, name: "Lily", brand: "O Boticário", category: "feminino", origin: "Nacional",
     line: "Lily", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "75 ml", family: "Floral",
     description: "Floral elegante e delicado, com presença sofisticada.",
     price: 249.90, tag: "DESTAQUE",
-    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85"
+    image: "https://cdn.gbmedia.com.br/images/w_1500%2Cf_webp%2Cfl_progressive%2Cq_auto%3Aeco%2Cw_800/v1/imagens/products/B77524/Lily-Eau-de-Parfum-75ml-B77524_.jpg"
   },
   {
     id: 4, name: "Good Girl", brand: "Carolina Herrera", category: "feminino", origin: "Importado",
     line: "Good Girl", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "80 ml", family: "Floral oriental",
     description: "Uma combinação envolvente de notas florais e doces.",
     price: 599.90, tag: "FAVORITO",
-    image: "https://cdn.gbmedia.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_800/v1/imagens/product/38273/4f792c37-87ca-4624-b94a-f979c765356e-good-girl-carolina-herrera-eau-de-parfum-perfume-feminino-30ml.png"
+    image: "https://medias.carolinaherrera.com/cdn-cgi/image/width=800,fit=contain,quality=90,format=auto/medias/sys_master/images/h6f/hf5/11053522812958/11053522747422/11053522747422.jpg"
   },
   {
     id: 5, name: "La Vie Est Belle", brand: "Lancôme", category: "feminino", origin: "Importado",
     line: "La Vie Est Belle", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "75 ml", family: "Floral gourmand",
     description: "Doce, floral e sofisticado, com personalidade marcante.",
     price: 629.90, tag: "ELEGANTE",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"
+    image: "https://www.lancome.com.br/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-lancome-latam-master-catalog/default/dwc97ce4dd/images/PACKSHOTS/FRAGRANCE/LVEB/00027-LAC-La-Vie-est-Belle-Eau-de-Parfum/lan_dmi_frag_la-vie-est-belle-edp-50ml_03605532612768_v1.webp?q=70&sfrm=jpg&sh=800&sm=cut&sw=800"
   },
   {
     id: 6, name: "1 Million", brand: "Rabanne", category: "masculino", origin: "Importado",
     line: "1 Million", version: "Eau de Toilette (EDT)", gender: "Masculino", volume: "100 ml", family: "Amadeirado especiado",
     description: "Notas amadeiradas e especiadas em uma fragrância intensa.",
     price: 569.90, tag: "POPULAR",
-    image: "https://cdn.gbmedia.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_800/v1/imagens/product/7519/6b8bebb3-6f36-4196-b0c9-8c641d4dc520-one-million-rabanne-eau-de-toilette-perfume-masculino-100ml.png"
+    image: "https://medias.rabanne.com/cdn-cgi/image/width=700,quality=90,format=auto/https://medias.rabanne.com/medias/sys_master/images/hc4/h76/11035894480926/11035894415390/11035894415390.jpg"
   },
   {
     id: 7, name: "Club de Nuit Intense", brand: "Armaf", category: "masculino", origin: "Importado",
@@ -53,21 +53,21 @@ const perfumes = [
     line: "Yara", version: "Eau de Parfum (EDP)", gender: "Feminino", volume: "100 ml", family: "Floral gourmand",
     description: "Aroma adocicado e cremoso, com estilo envolvente.",
     price: 259.90, tag: "QUERIDINHO",
-    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85"
+    image: "https://cdn.dooca.store/181275/products/frasco-lattafa-yara-100ml-edp-perfume-feminino-rosa-dourado-ambar-perfumes.jpg?v=1771294241&webp=0"
   },
   {
     id: 9, name: "Sauvage", brand: "Dior", category: "masculino", origin: "Importado",
     line: "Sauvage", version: "Eau de Toilette (EDT)", gender: "Masculino", volume: "100 ml", family: "Aromático fougère",
     description: "Aromático, fresco e marcante, com estilo versátil.",
     price: 699.90, tag: "PREMIUM",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85"
+    image: "https://www.dior.com/dw/image/v2/BGXS_PRD/on/demandware.static/-/Sites-master_dior/default/dw2ab6f7db/Y0685240/Y0685240_F068522009_E01_RHC.jpg?sw=800"
   },
   {
     id: 10, name: "Asad", brand: "Lattafa", category: "arabico", origin: "Árabe",
     line: "Asad", version: "Eau de Parfum (EDP)", gender: "Masculino", volume: "100 ml", family: "Ambarado / especiado",
     description: "Notas quentes, especiadas e ambaradas em uma fragrância intensa.",
     price: 229.90, tag: "EM ALTA",
-    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85"
+    image: "https://perfumy.pl/hpeciai/09b3a8c68311f1ebb52114dc6d452226/pol_pl_Lattafa-Asad-woda-perfumowana-100-ml-14337_1.jpg"
   }
 ];
 
@@ -364,23 +364,57 @@ function openLogin() {
 function orderStatusLabel(status) {
   return ({pending:"Aguardando envio", shipped:"Pedido enviado", delivered:"Entregue", return:"Devolução solicitada", refunded:"Reembolso concluído"})[status] || status;
 }
+function renderOrderCards(list, emptyMessage = "Você ainda não possui compras nesta conta.") {
+  if (!list.length) return `<p class="profile-empty">${emptyMessage}</p>`;
+  return list.map(order => `
+    <article class="account-order">
+      <div class="account-order-heading">
+        <strong>Pedido #${order.id}</strong>
+        <small>${new Date(order.date).toLocaleDateString("pt-BR")}</small>
+      </div>
+      <span class="order-status status-${order.status}">${orderStatusLabel(order.status)}</span>
+      <p>${order.items.map(item => `${item.quantity}× ${item.name}`).join(" · ")}</p>
+      <strong class="order-total">${money(order.total)}</strong>
+    </article>
+  `).join("");
+}
+
 function renderProfile(tab = activeProfileTab) {
   activeProfileTab = tab;
   profileTabs.forEach(button => button.classList.toggle("active", button.dataset.profileTab === tab));
   const myOrders = orders.filter(order => order.email === currentAccount.email);
-  const orderMarkup = list => list.length ? list.map(order => `
-    <article class="account-order"><div><strong>Pedido #${order.id}</strong><small>${new Date(order.date).toLocaleDateString("pt-BR")}</small></div>
-      <span class="order-status status-${order.status}">${orderStatusLabel(order.status)}</span>
-      <p>${order.items.map(item => `${item.quantity}× ${item.name}`).join(" · ")}</p><strong>${money(order.total)}</strong>
-      <div class="order-actions"><button data-order-action="shipped" data-order-id="${order.id}">Marcar como enviado (demo)</button><button data-order-action="delivered" data-order-id="${order.id}">Marcar como entregue (demo)</button><button data-order-action="return" data-order-id="${order.id}">Solicitar devolução</button><button data-order-action="refunded" data-order-id="${order.id}">Registrar reembolso (demo)</button></div>
-    </article>`).join("") : `<p class="profile-empty">Você ainda não possui compras nesta conta.</p>`;
-  if (tab === "overview") profilePanel.innerHTML = `<div class="profile-summary"><div><strong>${myOrders.length}</strong><span>Compras</span></div><div><strong>${myOrders.filter(o=>o.status==="pending").length}</strong><span>Aguardando envio</span></div><div><strong>${myOrders.filter(o=>o.status==="shipped").length}</strong><span>Enviados</span></div></div><h3>Pedidos recentes</h3>${orderMarkup}`;
-  if (tab === "orders") profilePanel.innerHTML = `<h3>Todos os pedidos</h3>${orderMarkup}`;
-  if (tab === "history") profilePanel.innerHTML = `<h3>Histórico de compras</h3>${orderMarkup}`;
-  if (tab === "returns") { const returned=myOrders.filter(o=>["return","refunded"].includes(o.status)); profilePanel.innerHTML=`<h3>Devoluções e reembolsos</h3>${orderMarkup && returned.length ? orderMarkupFor(returned) : `<p class="profile-empty">Nenhuma devolução ou solicitação de reembolso registrada.</p>`}`; }
-  if (tab === "account") profilePanel.innerHTML = `<h3>Meus dados</h3><div class="account-data"><p><b>Nome:</b> ${currentAccount.name}</p><p><b>E-mail:</b> ${currentAccount.email}</p><p><b>Telefone:</b> ${currentAccount.phone}</p><p><b>CPF:</b> ${currentAccount.cpf}</p><p><b>Endereço:</b> ${currentAccount.address}, ${currentAccount.number} ${currentAccount.complement || ""} — ${currentAccount.city}/${currentAccount.state}, ${currentAccount.zip}</p></div>`;
+  const orderCards = renderOrderCards(myOrders);
+
+  if (tab === "overview") {
+    profilePanel.innerHTML = `
+      <div class="profile-summary">
+        <div><strong>${myOrders.length}</strong><span>Compras</span></div>
+        <div><strong>${myOrders.filter(order => order.status === "pending").length}</strong><span>Aguardando envio</span></div>
+        <div><strong>${myOrders.filter(order => order.status === "shipped").length}</strong><span>Enviados</span></div>
+      </div>
+      <h3>Pedidos recentes</h3>${orderCards}
+    `;
+  } else if (tab === "orders") {
+    profilePanel.innerHTML = `<h3>Todos os pedidos</h3>${orderCards}`;
+  } else if (tab === "history") {
+    profilePanel.innerHTML = `<h3>Histórico de compras</h3>${orderCards}`;
+  } else if (tab === "returns") {
+    const returnedOrders = myOrders.filter(order => ["return", "refunded"].includes(order.status));
+    profilePanel.innerHTML = `<h3>Devoluções e reembolsos</h3>${renderOrderCards(returnedOrders, "Você ainda não possui devoluções ou reembolsos registrados.")}`;
+  } else if (tab === "account") {
+    profilePanel.innerHTML = `
+      <h3>Meus dados</h3>
+      <div class="account-data">
+        <p><b>Nome:</b> ${currentAccount.name}</p>
+        <p><b>E-mail:</b> ${currentAccount.email}</p>
+        <p><b>Telefone:</b> ${currentAccount.phone}</p>
+        <p><b>CPF:</b> ${currentAccount.cpf}</p>
+        <p><b>Endereço:</b> ${currentAccount.address}, ${currentAccount.number} ${currentAccount.complement || ""} — ${currentAccount.city}/${currentAccount.state}, ${currentAccount.zip}</p>
+      </div>
+    `;
+  }
 }
-function orderMarkupFor(list) { return list.map(order=>`<article class="account-order"><div><strong>Pedido #${order.id}</strong><small>${new Date(order.date).toLocaleDateString("pt-BR")}</small></div><span class="order-status status-${order.status}">${orderStatusLabel(order.status)}</span><p>${order.items.map(item=>`${item.quantity}× ${item.name}`).join(" · ")}</p><strong>${money(order.total)}</strong></article>`).join(""); }
+
 function openProfile() { if (!currentAccount) { loginDialog.showModal(); return; } document.getElementById("profile-welcome").textContent = `Olá, ${currentAccount.name}! Acompanhe sua experiência na ESSENCE.`; renderProfile("overview"); profileDialog.showModal(); }
 
 loginOpenButton.addEventListener("click", () => { openLogin(); loginDialog.showModal(); });
@@ -437,11 +471,6 @@ document.getElementById("register-form").addEventListener("submit", async event 
   }
 });
 profileTabs.forEach(button=>button.addEventListener("click",()=>renderProfile(button.dataset.profileTab)));
-profilePanel.addEventListener("click", event=>{
-  const button=event.target.closest("[data-order-action]"); if(!button) return;
-  const order=orders.find(item=>String(item.id)===button.dataset.orderId && item.email===currentAccount.email); if(!order) return;
-  order.status=button.dataset.orderAction; saveStore("essenceOrders",orders); renderProfile(); showToast("Status demonstrativo do pedido atualizado.");
-});
 document.getElementById("profile-logout").addEventListener("click",()=>{currentAccount=null;updateAccountButtons();profileDialog.close();showToast("Você saiu da sua conta.");});
 
 document.getElementById("checkout-button").addEventListener("click", () => {
