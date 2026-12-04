@@ -328,33 +328,131 @@ document.getElementById("continue-shopping").addEventListener("click", closeCart
 overlay.addEventListener("click", closeCart);
 document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
 
-document.getElementById("checkout-button").addEventListener("click", () => {
-  if (!cart.length) {
-    showToast("Seu carrinho está vazio.");
-    return;
-  }
-  alert("Esta é uma loja demonstrativa. Para aceitar pagamentos e registrar pedidos, será necessário integrar um sistema de vendas e pagamento.");
-});
-
-
-// LOGIN DEMONSTRATIVO — não autentica em um servidor nem armazena a senha.
+// CONTA, PERFIL E PEDIDOS — demonstração local, sem servidor ou pagamentos reais.
 const loginDialog = document.getElementById("login-dialog");
 const loginForm = document.getElementById("login-form");
 const loginOpenButton = document.getElementById("login-open");
+const profileOpenButton = document.getElementById("profile-open");
+const profileDialog = document.getElementById("profile-dialog");
+const profilePanel = document.getElementById("profile-panel");
+const profileTabs = document.querySelectorAll("[data-profile-tab]");
+const readStore = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; } };
+const saveStore = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+async function hashPassword(password) {
+  if (!window.crypto?.subtle) throw new Error("Este navegador não permite validar a senha neste modo. Abra o site por localhost ou HTTPS.");
+  const bytes = new TextEncoder().encode(password);
+  const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+let currentAccount = readStore("essenceAccount");
+let orders = readStore("essenceOrders") || [];
+let activeProfileTab = "overview";
 
-loginOpenButton.addEventListener("click", () => loginDialog.showModal());
+function updateAccountButtons() {
+  loginOpenButton.hidden = !!currentAccount;
+  profileOpenButton.hidden = !currentAccount;
+  if (currentAccount) profileOpenButton.textContent = "Meu perfil";
+}
+function openRegistration() {
+  document.getElementById("login-content").hidden = true;
+  document.getElementById("register-content").hidden = false;
+}
+function openLogin() {
+  document.getElementById("register-content").hidden = true;
+  document.getElementById("login-content").hidden = false;
+}
+function orderStatusLabel(status) {
+  return ({pending:"Aguardando envio", shipped:"Pedido enviado", delivered:"Entregue", return:"Devolução solicitada", refunded:"Reembolso concluído"})[status] || status;
+}
+function renderProfile(tab = activeProfileTab) {
+  activeProfileTab = tab;
+  profileTabs.forEach(button => button.classList.toggle("active", button.dataset.profileTab === tab));
+  const myOrders = orders.filter(order => order.email === currentAccount.email);
+  const orderMarkup = list => list.length ? list.map(order => `
+    <article class="account-order"><div><strong>Pedido #${order.id}</strong><small>${new Date(order.date).toLocaleDateString("pt-BR")}</small></div>
+      <span class="order-status status-${order.status}">${orderStatusLabel(order.status)}</span>
+      <p>${order.items.map(item => `${item.quantity}× ${item.name}`).join(" · ")}</p><strong>${money(order.total)}</strong>
+      <div class="order-actions"><button data-order-action="shipped" data-order-id="${order.id}">Marcar como enviado (demo)</button><button data-order-action="delivered" data-order-id="${order.id}">Marcar como entregue (demo)</button><button data-order-action="return" data-order-id="${order.id}">Solicitar devolução</button><button data-order-action="refunded" data-order-id="${order.id}">Registrar reembolso (demo)</button></div>
+    </article>`).join("") : `<p class="profile-empty">Você ainda não possui compras nesta conta.</p>`;
+  if (tab === "overview") profilePanel.innerHTML = `<div class="profile-summary"><div><strong>${myOrders.length}</strong><span>Compras</span></div><div><strong>${myOrders.filter(o=>o.status==="pending").length}</strong><span>Aguardando envio</span></div><div><strong>${myOrders.filter(o=>o.status==="shipped").length}</strong><span>Enviados</span></div></div><h3>Pedidos recentes</h3>${orderMarkup}`;
+  if (tab === "orders") profilePanel.innerHTML = `<h3>Todos os pedidos</h3>${orderMarkup}`;
+  if (tab === "history") profilePanel.innerHTML = `<h3>Histórico de compras</h3>${orderMarkup}`;
+  if (tab === "returns") { const returned=myOrders.filter(o=>["return","refunded"].includes(o.status)); profilePanel.innerHTML=`<h3>Devoluções e reembolsos</h3>${orderMarkup && returned.length ? orderMarkupFor(returned) : `<p class="profile-empty">Nenhuma devolução ou solicitação de reembolso registrada.</p>`}`; }
+  if (tab === "account") profilePanel.innerHTML = `<h3>Meus dados</h3><div class="account-data"><p><b>Nome:</b> ${currentAccount.name}</p><p><b>E-mail:</b> ${currentAccount.email}</p><p><b>Telefone:</b> ${currentAccount.phone}</p><p><b>CPF:</b> ${currentAccount.cpf}</p><p><b>Endereço:</b> ${currentAccount.address}, ${currentAccount.number} ${currentAccount.complement || ""} — ${currentAccount.city}/${currentAccount.state}, ${currentAccount.zip}</p></div>`;
+}
+function orderMarkupFor(list) { return list.map(order=>`<article class="account-order"><div><strong>Pedido #${order.id}</strong><small>${new Date(order.date).toLocaleDateString("pt-BR")}</small></div><span class="order-status status-${order.status}">${orderStatusLabel(order.status)}</span><p>${order.items.map(item=>`${item.quantity}× ${item.name}`).join(" · ")}</p><strong>${money(order.total)}</strong></article>`).join(""); }
+function openProfile() { if (!currentAccount) { loginDialog.showModal(); return; } document.getElementById("profile-welcome").textContent = `Olá, ${currentAccount.name}! Acompanhe sua experiência na ESSENCE.`; renderProfile("overview"); profileDialog.showModal(); }
+
+loginOpenButton.addEventListener("click", () => { openLogin(); loginDialog.showModal(); });
+profileOpenButton.addEventListener("click", openProfile);
 document.getElementById("login-close").addEventListener("click", () => loginDialog.close());
-
-loginForm.addEventListener("submit", event => {
+document.getElementById("profile-close").addEventListener("click", () => profileDialog.close());
+document.getElementById("show-register").addEventListener("click", openRegistration);
+document.getElementById("show-login").addEventListener("click", openLogin);
+loginForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!loginForm.reportValidity()) return;
-
-  const email = document.getElementById("login-email").value.trim();
-  loginDialog.close();
-  loginOpenButton.textContent = "Minha conta";
-  showToast(`Olá! A demonstração de login foi concluída para ${email}.`);
-  loginForm.reset();
+  const email = document.getElementById("login-email").value.trim().toLowerCase();
+  const password = document.getElementById("login-password").value;
+  const saved = readStore("essenceAccount");
+  if (!saved || saved.email.toLowerCase() !== email) {
+    showToast("Conta não encontrada neste navegador. Crie sua conta primeiro.");
+    return;
+  }
+  try {
+    const passwordHash = await hashPassword(password);
+    if (!saved.passwordHash || saved.passwordHash !== passwordHash) {
+      showToast("E-mail ou senha incorretos.");
+      return;
+    }
+    currentAccount = saved;
+    loginDialog.close();
+    updateAccountButtons();
+    showToast(`Bem-vindo(a), ${currentAccount.name}!`);
+    loginForm.reset();
+  } catch (error) {
+    showToast(error.message || "Não foi possível validar sua senha.");
+  }
 });
+document.getElementById("register-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(form).entries());
+  if (data.password.length < 6) return;
+  try {
+    const passwordHash = await hashPassword(data.password);
+    const { password, ...accountData } = data;
+    accountData.email = accountData.email.trim().toLowerCase();
+    accountData.passwordHash = passwordHash;
+    saveStore("essenceAccount", accountData);
+    currentAccount = accountData;
+    form.reset();
+    loginDialog.close();
+    updateAccountButtons();
+    showToast("Conta demonstrativa criada com sucesso!");
+    openProfile();
+  } catch (error) {
+    showToast(error.message || "Não foi possível criar sua conta neste navegador.");
+  }
+});
+profileTabs.forEach(button=>button.addEventListener("click",()=>renderProfile(button.dataset.profileTab)));
+profilePanel.addEventListener("click", event=>{
+  const button=event.target.closest("[data-order-action]"); if(!button) return;
+  const order=orders.find(item=>String(item.id)===button.dataset.orderId && item.email===currentAccount.email); if(!order) return;
+  order.status=button.dataset.orderAction; saveStore("essenceOrders",orders); renderProfile(); showToast("Status demonstrativo do pedido atualizado.");
+});
+document.getElementById("profile-logout").addEventListener("click",()=>{currentAccount=null;updateAccountButtons();profileDialog.close();showToast("Você saiu da sua conta.");});
+
+document.getElementById("checkout-button").addEventListener("click", () => {
+  if (!cart.length) { showToast("Seu carrinho está vazio."); return; }
+  if (!currentAccount) { showToast("Entre ou crie uma conta para registrar seu pedido demonstrativo."); closeCart(); openLogin(); loginDialog.showModal(); return; }
+  const items=cart.map(item=>{const product=perfumes.find(p=>p.id===item.id);return {id:product.id,name:product.name,quantity:item.quantity,price:product.price};});
+  const total=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
+  orders.unshift({id:Date.now().toString().slice(-8),email:currentAccount.email,date:new Date().toISOString(),items,total,status:"pending"});
+  saveStore("essenceOrders",orders); cart=[];renderCart();closeCart();showToast("Pedido demonstrativo registrado! Aguardando envio.");openProfile();
+});
+updateAccountButtons();
 
 renderProducts();
 renderCart();

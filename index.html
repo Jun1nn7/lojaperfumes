@@ -23,6 +23,7 @@
     </nav>
     <div class="header-actions">
       <button class="icon-button" id="login-open" aria-label="Entrar na sua conta">Entrar</button>
+      <button class="icon-button" id="profile-open" aria-label="Abrir meu perfil" hidden>Meu perfil</button>
       <button class="icon-button" id="favorites-toggle" aria-label="Mostrar favoritos">♡ <span class="desktop-label">Favoritos</span></button>
       <button class="cart-button" id="cart-open" aria-label="Abrir carrinho">Carrinho <span id="cart-count">0</span></button>
     </div>
@@ -82,7 +83,7 @@
     <section class="editorial" id="sobre">
       <div>
         <p class="eyebrow">ESSENCE — PERFUMARIA</p>
-        <h2>Mais que um perfume.<br><em>Uma assinatura.</em></h2>
+        <h2><span>Mais que um perfume.</span><br><em>Uma assinatura.</em></h2>
       </div>
       <p>A ESSENCE é um projeto demonstrativo de loja virtual criado para apresentar uma experiência de compra simples e elegante. Os produtos, preços e recursos de compra são ilustrativos.</p>
     </section>
@@ -117,18 +118,44 @@
 
   <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
     <button class="close-button login-close" id="login-close" aria-label="Fechar">×</button>
-    <div class="login-content">
-      <p class="eyebrow">BEM-VINDO À ESSENCE</p>
-      <h2 id="login-title">Acesse sua conta</h2>
-      <p class="login-description">Entre para acompanhar sua experiência na nossa loja.</p>
+    <div class="login-content" id="login-content">
+      <p class="eyebrow">BEM-VINDO À ESSENCE</p><h2 id="login-title">Acesse sua conta</h2>
+      <p class="login-description">Entre para acompanhar seus pedidos e seu histórico de compras.</p>
       <form id="login-form">
-        <label for="login-email">E-mail</label>
-        <input id="login-email" name="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
-        <label for="login-password">Senha</label>
-        <input id="login-password" name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required minlength="6">
+        <label for="login-email">E-mail</label><input id="login-email" name="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+        <label for="login-password">Senha</label><input id="login-password" name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required minlength="6">
         <button class="primary-button login-submit" type="submit">Entrar na conta <span>→</span></button>
       </form>
-      <p class="login-demo-note">Área demonstrativa: o login ainda não está conectado a um sistema real de usuários.</p>
+      <p class="account-switch">Ainda não tem conta? <button type="button" id="show-register">Criar minha conta</button></p>
+      <p class="login-demo-note">Área demonstrativa: os dados ficam somente neste navegador. Não há servidor, autenticação real ou processamento de pagamentos.</p>
+    </div>
+    <div class="register-content" id="register-content" hidden>
+      <p class="eyebrow">FAÇA PARTE DA ESSENCE</p><h2>Crie sua conta</h2>
+      <p class="login-description">Preencha seus dados para acessar seu perfil e acompanhar seus pedidos.</p>
+      <form id="register-form">
+        <label for="register-name">Nome completo</label><input id="register-name" name="name" autocomplete="name" required>
+        <label for="register-email">E-mail</label><input id="register-email" name="email" type="email" autocomplete="email" required>
+        <label for="register-phone">Telefone</label><input id="register-phone" name="phone" type="tel" autocomplete="tel" required>
+        <label for="register-cpf">CPF</label><input id="register-cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" required>
+        <label for="register-zip">CEP</label><input id="register-zip" name="zip" autocomplete="postal-code" required>
+        <label for="register-address">Endereço</label><input id="register-address" name="address" autocomplete="street-address" required>
+        <div class="register-two"><div><label for="register-number">Número</label><input id="register-number" name="number" required></div><div><label for="register-complement">Complemento</label><input id="register-complement" name="complement"></div></div>
+        <div class="register-two"><div><label for="register-city">Cidade</label><input id="register-city" name="city" autocomplete="address-level2" required></div><div><label for="register-state">Estado</label><input id="register-state" name="state" maxlength="2" autocomplete="address-level1" required></div></div>
+        <label for="register-password">Crie uma senha</label><input id="register-password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+        <button class="primary-button login-submit" type="submit">Criar conta <span>→</span></button>
+      </form>
+      <p class="account-switch">Já tem conta? <button type="button" id="show-login">Voltar para entrar</button></p>
+    </div>
+  </dialog>
+
+  <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
+    <button class="close-button login-close" id="profile-close" aria-label="Fechar">×</button>
+    <div class="profile-content"><p class="eyebrow">ÁREA DO CLIENTE</p><h2 id="profile-title">Meu perfil</h2>
+      <p class="profile-welcome" id="profile-welcome"></p>
+      <div class="profile-tabs" role="tablist" aria-label="Seções do perfil">
+        <button class="profile-tab active" data-profile-tab="overview">Visão geral</button><button class="profile-tab" data-profile-tab="orders">Meus pedidos</button>
+        <button class="profile-tab" data-profile-tab="history">Histórico de compras</button><button class="profile-tab" data-profile-tab="returns">Devoluções e reembolsos</button><button class="profile-tab" data-profile-tab="account">Meus dados</button>
+      </div><div id="profile-panel" class="profile-panel"></div><button class="text-button profile-logout" id="profile-logout">Sair da conta</button>
     </div>
   </dialog>
 

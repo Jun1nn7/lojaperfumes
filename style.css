@@ -262,7 +262,7 @@ a { color: inherit; text-decoration: none; }
   gap: 16px;
 }
 
-#login-open {
+#login-open, #profile-open {
   border: 1px solid #ffd500;
   border-radius: 4px;
   padding: 9px 13px;
@@ -274,8 +274,8 @@ a { color: inherit; text-decoration: none; }
   transition: background .2s, color .2s;
 }
 
-#login-open:hover,
-#login-open:focus-visible {
+#login-open:hover, #profile-open:hover,
+#login-open:focus-visible, #profile-open:focus-visible {
   color: #111111;
   background: #ffd500;
   outline: 2px solid #ffd500;
@@ -403,3 +403,57 @@ a { color: inherit; text-decoration: none; }
   .cart-button { padding: 8px 9px; }
   .login-content { padding: 36px 22px 24px; }
 }
+
+
+/* AJUSTES SOLICITADOS: filtros legíveis, perfil e criação de conta */
+.filter-chip.active, .filter-chip:hover, .filter-chip:focus-visible {
+  background: #ffd500;
+  border-color: #ffd500;
+  color: #111111;
+  font-weight: 700;
+  outline-offset: 3px;
+}
+.filter-chip { color: #f1f1f1; }
+.editorial h2 span, .editorial h2 em { color: #ffd400; }
+.editorial { color: #f5f5f5; }
+.login-dialog, .profile-dialog { max-height: min(90vh, 900px); overflow-y: auto; }
+.login-content h2, .register-content h2, .profile-content h2 { color: #fff; font: 600 30px var(--serif); margin: 8px 0; }
+.register-content { padding: 38px 32px 30px; }
+.register-content form { display:flex; flex-direction:column; gap:8px; }
+.register-content label { margin-top:7px; color:#ffd500; font-size:12px; font-weight:700; }
+.register-content input { width:100%; min-height:42px; padding:10px 12px; border:1px solid #555; border-radius:4px; background:#252525; color:#fff; font:13px var(--sans); }
+.register-content input:focus { outline:2px solid #ffd500; outline-offset:1px; }
+.register-two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.account-switch { color:#ccc; text-align:center; font-size:12px; margin:20px 0 0; }
+.account-switch button { border:0; background:none; color:#ffd500; text-decoration:underline; cursor:pointer; font-weight:700; }
+.profile-dialog { position:relative; width:min(850px,calc(100% - 28px)); max-width:850px; padding:0; border:1px solid #ffd500; border-radius:8px; background:#191919; color:#f5f5f5; box-shadow:0 20px 80px #0009; }
+.profile-dialog::backdrop { background:#000c; }
+.profile-content { padding:35px 30px 25px; }
+.profile-welcome { color:#ccc; font-size:13px; margin:8px 0 22px; }
+.profile-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:12px 0; border-top:1px solid #383838; border-bottom:1px solid #383838; }
+.profile-tab { padding:9px 12px; border:1px solid #555; border-radius:4px; background:#252525; color:#eee; font-size:11px; cursor:pointer; }
+.profile-tab.active, .profile-tab:hover { background:#ffd500; color:#111; border-color:#ffd500; font-weight:700; }
+.profile-panel { padding:20px 0 8px; }
+.profile-panel h3 { color:#fff; font:600 19px var(--serif); margin:8px 0 15px; }
+.profile-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.profile-summary div { padding:16px; background:#252525; border:1px solid #3c3c3c; display:grid; gap:5px; }
+.profile-summary strong { color:#ffd500; font-size:24px; }.profile-summary span { color:#ccc; font-size:11px; }
+.account-order { padding:15px; margin:10px 0; border:1px solid #3e3e3e; background:#222; display:grid; grid-template-columns:1fr auto; gap:8px 14px; }
+.account-order > div { display:grid; gap:4px; }.account-order small { color:#aaa; font-size:10px; }
+.account-order p { grid-column:1/-1; color:#ccc; font-size:12px; margin:3px 0; }
+.order-status { align-self:start; padding:6px 9px; border-radius:3px; background:#3a3213; color:#ffd500; font-size:10px; font-weight:700; }
+.status-shipped { background:#18313a; color:#80d8ed; }.status-delivered { background:#183624; color:#8be0a5; }.status-return,.status-refunded { background:#39252b; color:#f1a4b2; }
+.order-actions { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:7px; }
+.order-actions button { padding:7px 9px; border:1px solid #555; background:#292929; color:#eee; cursor:pointer; font-size:10px; }
+.order-actions button:hover { border-color:#ffd500; color:#ffd500; }
+.profile-empty { padding:25px 12px; color:#aaa; font-size:13px; text-align:center; }
+.account-data { color:#ddd; font-size:13px; line-height:1.8; overflow-wrap:anywhere; }
+.account-data b { color:#ffd500; }.profile-logout { color:#ccc; }
+@media(max-width:600px) { .profile-content {padding:32px 16px 20px;} .profile-summary {grid-template-columns:1fr 1fr 1fr;gap:6px;} .profile-summary div {padding:10px 7px;} .profile-summary strong {font-size:19px;} .profile-summary span {font-size:9px;} .account-order {padding:11px;} .order-actions button {font-size:9px;} .register-content {padding:35px 20px 24px;} }
+
+
+/* CONTRASTE DOS FILTROS */
+.filter-chip { background: #242424; color: #f5f5f5; border: 1px solid #666; }
+.filter-chip.active, .filter-chip:hover, .filter-chip:focus-visible { background: #ffd500; color: #111111; border-color: #ffd500; font-weight: 700; }
+.filter-chip:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+.editorial h2 span, .editorial h2 em { color: #ffd400; }
